@@ -1,0 +1,99 @@
+---
+title: CUDA Compute Capability Lookup - Every NVIDIA GPU, sm_ Arch and PyTorch Support
+layout: page
+comments: false
+date: 2026-12-20 13:00:00
+updated: 2026-12-20 13:00:00
+description: Look up the CUDA compute capability and sm_ architecture of any NVIDIA GPU, from GTX 1080 to RTX 5090, H100 and B200, and see which PyTorch build, precisions and FlashAttention it supports.
+---
+<p class="vc-lede">Type a GPU name to get its compute capability, the <code>sm_XX</code> target to compile for, which precisions its tensor cores support and which PyTorch wheels ship kernels for it.</p>
+
+<div class="cc-search vc">
+  <label>GPU or compute capability
+    <input id="cc-q" type="search" placeholder="e.g. 4090, H100, sm_120, 8.6" autocomplete="off" inputmode="search">
+  </label>
+  <div id="cc-card" class="cc-card" aria-live="polite" hidden></div>
+</div>
+
+<div class="cc-tablewrap">
+<table class="cc-table" id="cc-table">
+<thead><tr><th>GPU</th><th>CC</th><th>Arch flag</th><th>Architecture</th><th>VRAM</th><th>Class</th></tr></thead>
+<tbody>
+<tr data-cc="12.0"><td>RTX 5090</td><td><b>12.0</b></td><td><code>sm_120</code></td><td>Blackwell</td><td>32 GB</td><td>GeForce</td></tr>
+<tr data-cc="12.0"><td>RTX 5080</td><td><b>12.0</b></td><td><code>sm_120</code></td><td>Blackwell</td><td>16 GB</td><td>GeForce</td></tr>
+<tr data-cc="12.0"><td>RTX 5070 Ti</td><td><b>12.0</b></td><td><code>sm_120</code></td><td>Blackwell</td><td>16 GB</td><td>GeForce</td></tr>
+<tr data-cc="12.0"><td>RTX 5070</td><td><b>12.0</b></td><td><code>sm_120</code></td><td>Blackwell</td><td>12 GB</td><td>GeForce</td></tr>
+<tr data-cc="12.0"><td>RTX 5060 Ti</td><td><b>12.0</b></td><td><code>sm_120</code></td><td>Blackwell</td><td>8/16 GB</td><td>GeForce</td></tr>
+<tr data-cc="12.0"><td>RTX PRO 6000 Blackwell</td><td><b>12.0</b></td><td><code>sm_120</code></td><td>Blackwell</td><td>96 GB</td><td>Workstation</td></tr>
+<tr data-cc="12.1"><td>DGX Spark (GB10)</td><td><b>12.1</b></td><td><code>sm_121</code></td><td>Blackwell</td><td>128 GB unified</td><td>Workstation</td></tr>
+<tr data-cc="10.0"><td>B200</td><td><b>10.0</b></td><td><code>sm_100</code></td><td>Blackwell</td><td>192 GB</td><td>Datacenter</td></tr>
+<tr data-cc="10.0"><td>GB200</td><td><b>10.0</b></td><td><code>sm_100</code></td><td>Blackwell</td><td>192 GB</td><td>Datacenter</td></tr>
+<tr data-cc="9.0"><td>H100</td><td><b>9.0</b></td><td><code>sm_90</code></td><td>Hopper</td><td>80 GB</td><td>Datacenter</td></tr>
+<tr data-cc="9.0"><td>H200</td><td><b>9.0</b></td><td><code>sm_90</code></td><td>Hopper</td><td>141 GB</td><td>Datacenter</td></tr>
+<tr data-cc="9.0"><td>GH200</td><td><b>9.0</b></td><td><code>sm_90</code></td><td>Hopper</td><td>96 GB</td><td>Datacenter</td></tr>
+<tr data-cc="8.9"><td>RTX 4090</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>24 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.9"><td>RTX 4080</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>16 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.9"><td>RTX 4070 Ti</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>12 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.9"><td>RTX 4070</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>12 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.9"><td>RTX 4060 Ti</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>8/16 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.9"><td>RTX 4060</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>8 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.9"><td>RTX 6000 Ada</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>48 GB</td><td>Workstation</td></tr>
+<tr data-cc="8.9"><td>L40S</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>48 GB</td><td>Datacenter</td></tr>
+<tr data-cc="8.9"><td>L4</td><td><b>8.9</b></td><td><code>sm_89</code></td><td>Ada Lovelace</td><td>24 GB</td><td>Datacenter</td></tr>
+<tr data-cc="8.7"><td>Jetson AGX Orin</td><td><b>8.7</b></td><td><code>sm_87</code></td><td>Ampere</td><td>32/64 GB</td><td>Embedded</td></tr>
+<tr data-cc="8.6"><td>RTX 3090</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>24 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.6"><td>RTX 3080</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>10/12 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.6"><td>RTX 3070</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>8 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.6"><td>RTX 3060</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>12 GB</td><td>GeForce</td></tr>
+<tr data-cc="8.6"><td>RTX A6000</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>48 GB</td><td>Workstation</td></tr>
+<tr data-cc="8.6"><td>A40</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>48 GB</td><td>Datacenter</td></tr>
+<tr data-cc="8.6"><td>A10</td><td><b>8.6</b></td><td><code>sm_86</code></td><td>Ampere</td><td>24 GB</td><td>Datacenter</td></tr>
+<tr data-cc="8.0"><td>A100</td><td><b>8.0</b></td><td><code>sm_80</code></td><td>Ampere</td><td>40/80 GB</td><td>Datacenter</td></tr>
+<tr data-cc="8.0"><td>A30</td><td><b>8.0</b></td><td><code>sm_80</code></td><td>Ampere</td><td>24 GB</td><td>Datacenter</td></tr>
+<tr data-cc="7.5"><td>RTX 2080 Ti</td><td><b>7.5</b></td><td><code>sm_75</code></td><td>Turing</td><td>11 GB</td><td>GeForce</td></tr>
+<tr data-cc="7.5"><td>RTX 2070</td><td><b>7.5</b></td><td><code>sm_75</code></td><td>Turing</td><td>8 GB</td><td>GeForce</td></tr>
+<tr data-cc="7.5"><td>GTX 1660 Ti</td><td><b>7.5</b></td><td><code>sm_75</code></td><td>Turing</td><td>6 GB</td><td>GeForce</td></tr>
+<tr data-cc="7.5"><td>T4</td><td><b>7.5</b></td><td><code>sm_75</code></td><td>Turing</td><td>16 GB</td><td>Datacenter</td></tr>
+<tr data-cc="7.5"><td>Quadro RTX 8000</td><td><b>7.5</b></td><td><code>sm_75</code></td><td>Turing</td><td>48 GB</td><td>Workstation</td></tr>
+<tr data-cc="7.2"><td>Jetson AGX Xavier</td><td><b>7.2</b></td><td><code>sm_72</code></td><td>Volta</td><td>32 GB</td><td>Embedded</td></tr>
+<tr data-cc="7.0"><td>V100</td><td><b>7.0</b></td><td><code>sm_70</code></td><td>Volta</td><td>16/32 GB</td><td>Datacenter</td></tr>
+<tr data-cc="7.0"><td>Titan V</td><td><b>7.0</b></td><td><code>sm_70</code></td><td>Volta</td><td>12 GB</td><td>GeForce</td></tr>
+<tr data-cc="6.1"><td>GTX 1080 Ti</td><td><b>6.1</b></td><td><code>sm_61</code></td><td>Pascal</td><td>11 GB</td><td>GeForce</td></tr>
+<tr data-cc="6.1"><td>GTX 1070</td><td><b>6.1</b></td><td><code>sm_61</code></td><td>Pascal</td><td>8 GB</td><td>GeForce</td></tr>
+<tr data-cc="6.1"><td>GTX 1060</td><td><b>6.1</b></td><td><code>sm_61</code></td><td>Pascal</td><td>6 GB</td><td>GeForce</td></tr>
+<tr data-cc="6.1"><td>P40</td><td><b>6.1</b></td><td><code>sm_61</code></td><td>Pascal</td><td>24 GB</td><td>Datacenter</td></tr>
+<tr data-cc="6.0"><td>P100</td><td><b>6.0</b></td><td><code>sm_60</code></td><td>Pascal</td><td>16 GB</td><td>Datacenter</td></tr>
+<tr data-cc="5.2"><td>GTX 980 Ti</td><td><b>5.2</b></td><td><code>sm_52</code></td><td>Maxwell</td><td>6 GB</td><td>GeForce</td></tr>
+<tr data-cc="5.2"><td>Tesla M40</td><td><b>5.2</b></td><td><code>sm_52</code></td><td>Maxwell</td><td>12/24 GB</td><td>Datacenter</td></tr>
+<tr data-cc="3.7"><td>Tesla K80</td><td><b>3.7</b></td><td><code>sm_37</code></td><td>Kepler</td><td>2x12 GB</td><td>Datacenter</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cc-count" id="cc-count"></p>
+
+<h2 id="Check-it-in-PyTorch">Check it in PyTorch</h2>
+<figure class="highlight python"><pre tabindex="0"><code>import torch
+print(torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0))  # e.g. RTX 5090 (12, 0)
+print(torch.version.cuda, torch.cuda.get_arch_list())  # sm_120 must be in this list</code></pre></figure>
+<p>If your card's <code>sm_XX</code> is missing from <code>get_arch_list()</code>, <code>torch.cuda.is_available()</code> can still return True while kernels fail with "no kernel image is available for execution on the device". The full story is in <a href="/2026/03/24/pytorch-cuda-compute-capability-guide/">PyTorch CUDA compute capability: why is_available() isn't enough</a>.</p>
+
+<h2 id="What-each-generation-adds">What each generation adds</h2>
+<ul>
+  <li><strong>8.0 Ampere (A100)</strong>: BF16 and TF32 tensor cores, FlashAttention 2.</li>
+  <li><strong>8.9 Ada</strong>: FP8 tensor cores on consumer and L4/L40S cards.</li>
+  <li><strong>9.0 Hopper</strong>: FP8 with the Transformer Engine, TMA and warpgroup MMA used by FlashAttention 3.</li>
+  <li><strong>10.0 / 12.0 Blackwell</strong>: FP4 and FP6 tensor cores. Needs CUDA 12.8 or newer and PyTorch 2.7 or newer.</li>
+</ul>
+
+<h2 id="Frequently-asked-questions">Frequently asked questions</h2>
+<h3>What is the compute capability of the RTX 5090?</h3>
+<p>12.0 (<code>sm_120</code>). It needs a PyTorch build made with CUDA 12.8 or newer, such as the <code>cu128</code> wheels from PyTorch 2.7 onward.</p>
+<h3>What is the compute capability of the RTX 4090?</h3>
+<p>8.9 (<code>sm_89</code>), the Ada Lovelace generation, with FP8 tensor core support.</p>
+<h3>What is the compute capability of the H100?</h3>
+<p>9.0 (<code>sm_90</code>, or <code>sm_90a</code> for Hopper specific features like warpgroup MMA).</p>
+<h3>How much memory does my model need?</h3>
+<p>Use the <a href="/tools/llm-vram-calculator/">LLM VRAM calculator</a> to size weights and KV cache against these GPUs.</p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the compute capability of the RTX 5090?","acceptedAnswer":{"@type":"Answer","text":"12.0 (sm_120). It needs a PyTorch build made with CUDA 12.8 or newer, such as the cu128 wheels from PyTorch 2.7 onward."}},{"@type":"Question","name":"What is the compute capability of the RTX 4090?","acceptedAnswer":{"@type":"Answer","text":"8.9 (sm_89), the Ada Lovelace generation, with FP8 tensor core support."}},{"@type":"Question","name":"What is the compute capability of the H100?","acceptedAnswer":{"@type":"Answer","text":"9.0 (sm_90, or sm_90a for Hopper specific features like warpgroup MMA)."}}]}</script>
+<script src="/tools/cuda-compute-capability/cc.js" defer></script>

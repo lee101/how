@@ -183,6 +183,11 @@ function a11yCss() {
     + '.vc-gpus{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.vc-gpu{padding:10px 12px;border-radius:8px;border:1px solid #e3e8ef;font-size:1.35rem;line-height:1.4}.vc-gpu strong{display:block;font-family:"Open Sans",sans-serif}.vc-gpu span{color:#4a555c;display:block}.vc-gpu em{font-style:normal;font-weight:700}'
     + '.vc-gpu.ok{background:#ecf8f1;border-color:#9fd8b8}.vc-gpu.ok em{color:#1d6b44}.vc-gpu.multi{background:#fff7ec;border-color:#f1cc98}.vc-gpu.multi em{color:#8a4b00}.vc-gpu.no{background:#fafafa;color:#6e6e6e}.vc-gpu.no em{color:#9b2c2c}'
     + '.vc-note{font-size:1.35rem;color:#4a555c;margin-top:14px}'
+    + '.cc-tablewrap{overflow-x:auto;margin:16px 0 6px;border:1px solid #e3e8ef;border-radius:8px}.cc-table{width:100%;border-collapse:collapse;font-size:1.4rem;margin:0}.cc-table th,.cc-table td{padding:9px 12px;text-align:left;border-bottom:1px solid #eef2f8;white-space:nowrap}.cc-table thead th{background:#f8fafc;font-family:"Open Sans",sans-serif;position:sticky;top:0}'
+    + '.cc-table tbody tr{cursor:pointer}.cc-table tbody tr:hover,.cc-table tbody tr:focus{background:#eef5fc;outline:none}.cc-count{font-size:1.3rem;color:#5f6b73;margin:0 0 20px}'
+    + '.cc-card{margin-top:14px;padding:14px 16px;background:#fff;border:1px solid #9fc3e6;border-radius:8px}.cc-card h3{margin:0 0 10px;font-size:2rem}.cc-card h3 span{display:block;font-size:1.4rem;font-weight:600;color:#4a555c;margin-top:2px}'
+    + '.cc-card dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:1.45rem;line-height:1.5}.cc-card dt{font-weight:700;font-family:"Open Sans",sans-serif}.cc-card dd{margin:0;overflow-wrap:anywhere}.cc-y{color:#1d6b44;font-weight:700}.cc-n{color:#9b2c2c;font-weight:700}'
+    + '@media (max-width:600px){.cc-card dl{grid-template-columns:1fr}.cc-card dd{margin-bottom:6px}}'
     + '@media (max-width:600px){.vc-grid{grid-template-columns:1fr}.vc-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.vc{padding:14px}.vc-gpus{grid-template-columns:repeat(2,minmax(0,1fr))}}';
   const hash = crypto.createHash('sha1').update(css).digest('hex').slice(0, 12);
   cssCache = { css, file: `assets/css/hownz-${hash}.min.css` };

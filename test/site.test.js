@@ -124,6 +124,9 @@ describe("generated site", () => {
     expect(html).toMatch(/<title>LLM VRAM Calculator/);
     expect(fs.existsSync(path.join(ROOT, "tools/index.html"))).toBe(true);
     expect(fs.existsSync(path.join(ROOT, "tags/index.html"))).toBe(true);
+    const cc = fs.readFileSync(path.join(ROOT, "tools/cuda-compute-capability/index.html"), "utf8");
+    expect(cc).toContain('src="/tools/cuda-compute-capability/cc.js"');
+    expect((cc.match(/<tr data-cc=/g) ?? []).length).toBeGreaterThan(40);
   });
 
   test("every post og:image points at a generated file", () => {

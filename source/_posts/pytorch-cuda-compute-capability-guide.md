@@ -9,7 +9,7 @@ You plug in a shiny new RTX 5090, install PyTorch, run `torch.cuda.is_available(
 
 <!-- more -->
 
-> Sizing a GPU for a model? Try the [LLM VRAM calculator](/tools/llm-vram-calculator/).
+> Look up any GPU's compute capability, sm_ target and the right PyTorch wheel with the [CUDA compute capability lookup](/tools/cuda-compute-capability/). Sizing a GPU for a model? Try the [LLM VRAM calculator](/tools/llm-vram-calculator/).
 
 ## What is Compute Capability?
 
