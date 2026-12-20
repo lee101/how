@@ -1,4 +1,6 @@
 <div class="post-header main-content-wrap <%= (post.metaAlignment ? 'text-' + post.metaAlignment : 'text-left') %>">
+    <% var ptag = hownz_primary_tag(post); %>
+    <% if (is_post()) { %><nav class="hownz-crumbs" aria-label="Breadcrumb"><a href="<%- url_for('/') %>">Home</a><% if (ptag) { %> <span aria-hidden="true">/</span> <a href="<%- url_for(ptag.path) %>"><%= ptag.name %></a><% } %></nav><% } %>
     <% if (post.link) { %>
         <h1>
             <a
@@ -18,5 +20,6 @@
     <% } %>
     <% if (post.meta === undefined || post.meta) { %>
         <%- partial('meta',{classes: ['post-meta']}) %>
+        <% if (is_post()) { %><span class="hownz-readtime"><%= hownz_reading_time(post) %> min read</span><% } %>
     <% } %>
 </div>

@@ -1,6 +1,6 @@
 <%
     var tableOfContents = null;
-    var postContent = post.content;
+    var postContent = hownz_auto_toc(post.content);
 
     // Generate and insert table of contents in post content
     if ((/<!--(\s*)[t|T][o|O][c|C](\s*)-->/).test(postContent)) {
@@ -32,6 +32,7 @@
             <%- postContent %>
             <%- partial('post/gallery') %>
             <%- partial('post/hownz-share-bio') %>
+            <%- partial('post/hownz-related') %>
         </div>
     </div>
     <div id="post-footer" class="post-footer main-content-wrap">

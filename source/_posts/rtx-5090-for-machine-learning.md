@@ -72,6 +72,8 @@ This is a recurring pattern -- the RTX 3090 had similar issues at launch with sm
 
 ## VRAM: 32GB and What It Enables
 
+> Want to check a specific model? The [LLM VRAM calculator](/tools/llm-vram-calculator/) estimates weights plus KV cache for any precision and context length and shows which GPUs fit.
+
 The jump from 24GB (4090) to 32GB (5090) unlocks specific workflows:
 
 - **Llama 3.1 8B at FP16**: Fits in 32GB with room for KV cache. Tight squeeze on 24GB.

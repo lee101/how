@@ -1,0 +1,92 @@
+---
+title: LLM VRAM Calculator - How Much GPU Memory Do You Need?
+layout: page
+comments: false
+date: 2026-12-20 12:00:00
+updated: 2026-12-20 12:00:00
+description: Free LLM VRAM calculator. Estimate GPU memory for running or fine-tuning Llama, Qwen, Mistral and Gemma models at FP16, FP8 or 4-bit, including KV cache for long context, and see which GPUs fit.
+---
+<p class="vc-lede">Pick a model, a precision and a context length. The calculator adds up weights, KV cache and runtime overhead, then shows which GPUs can hold it. Everything runs in your browser and the URL updates so you can share a setup.</p>
+
+<form id="vc" class="vc" onsubmit="return false">
+  <div class="vc-grid">
+    <label>Model
+      <select name="model">
+        <option value="custom">Custom size</option>
+      </select>
+    </label>
+    <label>Parameters (billions)
+      <input name="params" type="number" min="0.1" max="2000" step="0.1" value="8" inputmode="decimal">
+    </label>
+    <label>Weights precision
+      <select name="quant">
+        <option value="4">FP32 (4 bytes)</option>
+        <option value="2" selected>FP16 / BF16 (2 bytes)</option>
+        <option value="1">FP8 / INT8 (1 byte)</option>
+        <option value="0.82">GGUF Q6_K (~6.6 bit)</option>
+        <option value="0.69">GGUF Q5_K_M (~5.5 bit)</option>
+        <option value="0.6">GGUF Q4_K_M / AWQ / GPTQ 4-bit (~4.8 bit)</option>
+        <option value="0.45">3-bit (~3.6 bit)</option>
+      </select>
+    </label>
+    <label>Workload
+      <select name="mode">
+        <option value="infer" selected>Inference</option>
+        <option value="lora">LoRA / QLoRA fine-tune</option>
+        <option value="full">Full fine-tune (AdamW, mixed precision)</option>
+      </select>
+    </label>
+    <label>Context length (tokens) <output name="ctxOut"></output>
+      <input name="ctx" type="range" min="0" max="9" step="1" value="3">
+    </label>
+    <label>Concurrent sequences (batch)
+      <input name="batch" type="number" min="1" max="512" step="1" value="1" inputmode="numeric">
+    </label>
+    <label>KV cache precision
+      <select name="kv">
+        <option value="2" selected>FP16 / BF16</option>
+        <option value="1">FP8 / INT8</option>
+        <option value="0.5">4-bit</option>
+      </select>
+    </label>
+    <details class="vc-adv">
+      <summary>Architecture (for KV cache)</summary>
+      <div class="vc-grid vc-grid3">
+        <label>Layers <input name="layers" type="number" min="1" max="300" value="32" inputmode="numeric"></label>
+        <label>KV heads <input name="kvh" type="number" min="1" max="256" value="8" inputmode="numeric"></label>
+        <label>Head dim <input name="hd" type="number" min="16" max="512" value="128" inputmode="numeric"></label>
+      </div>
+    </details>
+  </div>
+</form>
+
+<section class="vc-out" aria-live="polite">
+  <div class="vc-total"><span id="vc-total">0</span> GB <small>estimated VRAM</small></div>
+  <div class="vc-bar" id="vc-bar" role="img" aria-label="Memory breakdown"></div>
+  <ul class="vc-legend" id="vc-legend"></ul>
+  <h2>Which GPUs fit?</h2>
+  <div class="vc-gpus" id="vc-gpus"></div>
+  <p class="vc-note">Estimates assume a single model replica. Real usage varies by runtime (vLLM pre-allocates most free memory for KV cache, llama.cpp allocates the full context up front) so leave 10 to 15% headroom. Apple Silicon numbers assume about 75% of unified memory is available to the GPU.</p>
+</section>
+
+<h2 id="How-the-estimate-works">How the estimate works</h2>
+<ul>
+  <li><strong>Weights</strong> = parameters x bytes per parameter. An 8B model at BF16 is about 16 GB, at 4-bit about 4.8 GB.</li>
+  <li><strong>KV cache</strong> = 2 x layers x KV heads x head dim x context x batch x bytes. Models with grouped query attention (few KV heads) need far less, which is why Llama 3 handles long context better than older models.</li>
+  <li><strong>Overhead</strong> covers the CUDA context, activations and allocator fragmentation: about 0.8 GB plus 8% for inference.</li>
+  <li><strong>LoRA</strong> adds adapter weights, their gradients and optimizer state (about 1 to 2% of the model) plus activations. <strong>Full fine-tuning</strong> with AdamW in mixed precision needs about 16 bytes per parameter before activations.</li>
+</ul>
+
+<h2 id="Frequently-asked-questions">Frequently asked questions</h2>
+<h3>How much VRAM do I need to run a 70B model?</h3>
+<p>About 140 GB at BF16, 70 GB at FP8 and roughly 42 GB at 4-bit, before KV cache. A 4-bit 70B fits on two 24 GB cards or one 48 GB card with a modest context, and on a single 80 GB H100 with room for long context.</p>
+<h3>Can an RTX 5090 run Llama 3.1 70B?</h3>
+<p>Not fully on the GPU. Its 32 GB holds an 8B to 32B model comfortably, or a 70B model only at around 3-bit with a short context. See the <a href="/2026/03/24/rtx-5090-for-machine-learning/">RTX 5090 for machine learning</a> write-up for benchmarks.</p>
+<h3>Why does context length use so much memory?</h3>
+<p>Every token keeps a key and value vector per layer in the KV cache. At 128K tokens an 8B Llama needs about 16 GB of KV cache at FP16 on top of its weights. FP8 KV cache halves that with little quality loss.</p>
+<h3>My GPU has enough memory but PyTorch still fails, why?</h3>
+<p>New cards need a PyTorch build that ships kernels for their compute capability. Check the <a href="/2026/03/24/pytorch-cuda-compute-capability-guide/">PyTorch CUDA compute capability guide</a>.</p>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM VRAM Calculator","url":"https://how.nz/tools/llm-vram-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate GPU memory needed to run or fine-tune large language models, including KV cache, and see which GPUs fit."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much VRAM do I need to run a 70B model?","acceptedAnswer":{"@type":"Answer","text":"About 140 GB at BF16, 70 GB at FP8 and roughly 42 GB at 4-bit, before KV cache. A 4-bit 70B fits on two 24 GB cards or one 48 GB card with a modest context."}},{"@type":"Question","name":"Can an RTX 5090 run Llama 3.1 70B?","acceptedAnswer":{"@type":"Answer","text":"Not fully on the GPU. Its 32 GB holds an 8B to 32B model comfortably, or a 70B model only at around 3-bit with a short context."}},{"@type":"Question","name":"Why does context length use so much memory?","acceptedAnswer":{"@type":"Answer","text":"Every token keeps a key and value vector per layer in the KV cache. At 128K tokens an 8B Llama needs about 16 GB of KV cache at FP16 on top of its weights."}}]}</script>
+<script src="/tools/llm-vram-calculator/vram.js" defer></script>

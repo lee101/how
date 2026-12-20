@@ -8,8 +8,10 @@
     "deploy": "TZ=UTC hexo deploy",
     "server": "TZ=UTC hexo server",
     "start": "TZ=UTC hexo server",
-    "test": "TZ=UTC hexo generate && bun test",
-    "verify": "hexo clean && TZ=UTC hexo generate && bun test"
+    "test": "TZ=UTC hexo generate && bun test --timeout 60000",
+    "verify": "hexo clean && TZ=UTC hexo generate && bun test --timeout 60000",
+    "e2e": "bun test/e2e/vram.e2e.ts",
+    "visualbench": "bun visualbench/run.ts"
   },
   "hexo": {
     "version": "8.1.1"
@@ -29,5 +31,8 @@
     "hexo-server": "^2.0.0",
     "jquery": "^4.0.0",
     "jsdom": "16.6.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

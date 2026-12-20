@@ -1,0 +1,11 @@
+<% var rel = hownz_related(page, 4); if (rel.length) { %>
+<nav class="hownz-related" aria-label="Related posts">
+    <h2>Keep reading</h2>
+    <ul>
+    <% rel.forEach(function (p) { %>
+        <li><a href="<%- url_for(p.path) %>"><strong><%= p.title %></strong><span><%= hownz_summary(p, 120) %></span></a></li>
+    <% }) %>
+    </ul>
+    <p class="hownz-related-more"><a href="<%- url_for('archives/') %>">All posts</a> &middot; <a href="<%- url_for('tags/') %>">Browse by topic</a> &middot; <a href="<%- url_for('tools/') %>">Free tools</a></p>
+</nav>
+<% } %>

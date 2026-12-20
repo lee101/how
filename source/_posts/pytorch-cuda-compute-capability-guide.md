@@ -9,6 +9,8 @@ You plug in a shiny new RTX 5090, install PyTorch, run `torch.cuda.is_available(
 
 <!-- more -->
 
+> Sizing a GPU for a model? Try the [LLM VRAM calculator](/tools/llm-vram-calculator/).
+
 ## What is Compute Capability?
 
 Every NVIDIA GPU has a **compute capability** version, expressed as `sm_XY` (streaming multiprocessor major.minor). This version determines which instructions and features the GPU supports.

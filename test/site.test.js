@@ -103,4 +103,26 @@ describe("generated site", () => {
     expect(locs.some((l) => l.endsWith("404.html"))).toBe(false);
     expect(locs.filter((l) => /\/[^/]*\.[a-z0-9]+$/i.test(l) && !l.endsWith(".html"))).toEqual([]);
   });
+
+  test("posts have breadcrumbs, related links and BreadcrumbList schema", () => {
+    for (const file of postHtmls) {
+      const doc = new JSDOM(fs.readFileSync(file, "utf8")).window.document;
+      const rel = [...doc.querySelectorAll(".hownz-related li a")].map((a) => a.getAttribute("href"));
+      expect([file, rel.length]).toEqual([file, 4]);
+      const self = "/" + path.relative(ROOT, path.dirname(file)) + "/";
+      expect([file, rel.includes(self)]).toEqual([file, false]);
+      expect([file, Boolean(doc.querySelector(".hownz-crumbs a[href='/']"))]).toEqual([file, true]);
+      const types = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)["@type"]);
+      expect([file, types.includes("BreadcrumbList") && types.includes("BlogPosting")]).toEqual([file, true]);
+    }
+  });
+
+  test("VRAM calculator page ships its script and FAQ schema", () => {
+    const html = fs.readFileSync(path.join(ROOT, "tools/llm-vram-calculator/index.html"), "utf8");
+    expect(html).toContain('src="/tools/llm-vram-calculator/vram.js"');
+    expect(html).toContain('"FAQPage"');
+    expect(html).toMatch(/<title>LLM VRAM Calculator/);
+    expect(fs.existsSync(path.join(ROOT, "tools/index.html"))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT, "tags/index.html"))).toBe(true);
+  });
 });
