@@ -1,6 +1,6 @@
 title: Supervisor vs systemd + Monitoring and AI Agent Auto-Fix Playbooks
 date: 2026-02-05 10:00:00
-tags: [operations, monitoring, systemd, supervisor, ai]
+tags: [operations, monitoring, systemd, supervisor, AI]
 ---
 
 # Supervisor vs systemd + Monitoring and AI Agent Auto-Fix Playbooks

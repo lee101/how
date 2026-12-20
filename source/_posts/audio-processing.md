@@ -1,6 +1,6 @@
 title: Audio Processing with Librosa and the Espeak Phonemizer
 date: 2026-02-01 10:00:00
-tags: [python, audio, librosa, phonemizer, machine-learning]
+tags: [Python, audio, librosa, phonemizer, Machine Learning]
 ---
 
 # Audio Processing with Librosa and the Espeak Phonemizer

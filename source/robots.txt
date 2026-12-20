@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://how.nz/sitemap.xml
+Sitemap: https://lee.how.nz/sitemap.xml

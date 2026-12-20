@@ -1,7 +1,7 @@
 title: Optimizing python code
 date: 2016-02-26 08:59:32
 tags:
-- python
+- Python
 - performance
 - code review
 thumbnailImagePosition: left

@@ -72,7 +72,7 @@ def generate(title, author, destination):
         draw.text((112, y), line, font=font, fill=INK)
         y += line_height
     draw.line((112, 492, 1088, 492), fill="#dfe5eb", width=2)
-    draw.text((112, 516), "how.nz", font=ImageFont.truetype(FONT_BOLD, 27), fill=BLUE)
+    draw.text((112, 516), "lee.how.nz", font=ImageFont.truetype(FONT_BOLD, 27), fill=BLUE)
     draw.text((1088, 520), author, font=ImageFont.truetype(FONT_REGULAR, 22),
               fill=MUTED, anchor="ra")
     destination.parent.mkdir(parents=True, exist_ok=True)

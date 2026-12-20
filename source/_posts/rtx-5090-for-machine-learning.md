@@ -1,7 +1,7 @@
 ---
 title: RTX 5090 for Machine Learning - Benchmarks, Compatibility, and GPU Comparison
 date: 2026-03-25 11:00:00
-tags: [gpu, nvidia, rtx-5090, machine-learning, cuda, benchmarks]
+tags: [GPU, nvidia, rtx-5090, Machine Learning, CUDA, benchmarks]
 ---
 
 The RTX 5090 is NVIDIA's Blackwell-architecture consumer flagship -- 21,760 CUDA cores, 32GB GDDR7, and 209.5 FP16/BF16 TFLOPS for $1,999 MSRP. It is the most powerful consumer GPU ever released for machine learning workloads. But raw specs don't tell the whole story: framework compatibility issues, VRAM limitations vs datacenter cards, and wild street pricing all factor into whether it's the right pick for your ML workflow.

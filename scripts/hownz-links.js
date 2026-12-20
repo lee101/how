@@ -48,3 +48,14 @@ hexo.extend.helper.register('hownz_auto_toc', function (content) {
 });
 
 module.exports = { related, primaryTag };
+
+// Tag pages that differ only by case ("GPU" vs "gpu") are two URLs on Linux prod but
+// collide on macOS builds, so links break depending on where the site was built. Fail fast.
+hexo.extend.filter.register('before_generate', function () {
+  const seen = new Map();
+  this.locals.get('tags').forEach((t) => {
+    const k = t.slug.toLowerCase();
+    if (seen.has(k) && seen.get(k) !== t.name) throw new Error(`Tag case collision: "${seen.get(k)}" vs "${t.name}". Use one spelling in front matter.`);
+    seen.set(k, t.name);
+  });
+});

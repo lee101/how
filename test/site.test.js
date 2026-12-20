@@ -6,7 +6,7 @@ import { JSDOM } from "jsdom";
 
 const ROOT = path.join(import.meta.dir, "..", "public");
 const SOURCE_POSTS = path.join(import.meta.dir, "..", "source", "_posts");
-const SITE_URL = "https://how.nz";
+const SITE_URL = "https://lee.how.nz";
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -124,5 +124,14 @@ describe("generated site", () => {
     expect(html).toMatch(/<title>LLM VRAM Calculator/);
     expect(fs.existsSync(path.join(ROOT, "tools/index.html"))).toBe(true);
     expect(fs.existsSync(path.join(ROOT, "tags/index.html"))).toBe(true);
+  });
+
+  test("every post og:image points at a generated file", () => {
+    for (const file of postHtmls) {
+      const doc = new JSDOM(fs.readFileSync(file, "utf8")).window.document;
+      const img = doc.querySelector('meta[property="og:image"]')?.content ?? "";
+      expect([file, img.startsWith(SITE_URL)]).toEqual([file, true]);
+      expect([img, resolveInternal(null, img.slice(SITE_URL.length))]).toEqual([img, true]);
+    }
   });
 });

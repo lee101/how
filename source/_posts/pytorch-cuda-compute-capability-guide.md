@@ -1,6 +1,6 @@
 title: PyTorch CUDA Compute Capability - Why is_available() Isn't Enough
 date: 2026-03-25 10:00:00
-tags: [python, pytorch, cuda, gpu, machine-learning]
+tags: [Python, pytorch, CUDA, GPU, Machine Learning]
 ---
 
 # PyTorch CUDA Compute Capability - Why is_available() Isn't Enough

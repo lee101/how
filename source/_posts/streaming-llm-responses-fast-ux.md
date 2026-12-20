@@ -1,6 +1,6 @@
 title: Streaming LLM Responses for a Faster Feeling App
 date: 2026-10-21 09:00:00
-tags: [AI, LLM, Python, Tutorial, Performance]
+tags: [AI, LLM, Python, Tutorial, performance]
 description: Learn how to stream LLM tokens to the browser with server sent events, cache repeated prompts and measure time to first token in a small Python service.
 ---
 
