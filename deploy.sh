@@ -37,7 +37,7 @@ rsync -az --delete --checksum -e "ssh -o BatchMode=yes -o ControlPath=none" publ
 
 echo "== 4/4 verify $SITE"
 fail=0
-for p in / /tools/llm-vram-calculator/ /tools/llm-vram-calculator/vram.js /sitemap.xml /robots.txt /tags/; do
+for p in / /tools/ /tools/cuda-compute-capability/ /tools/llm-vram-calculator/ /tools/llm-vram-calculator/vram.js /sitemap.xml /robots.txt /tags/; do
   code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE$p?v=$(date +%s)")
   echo "$code $SITE$p"
   [[ "$code" == 200 ]] || fail=1
