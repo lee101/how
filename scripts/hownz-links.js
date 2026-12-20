@@ -42,7 +42,8 @@ hexo.extend.helper.register('hownz_auto_toc', function (content) {
   const heads = [...content.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)];
   if (heads.length < 4) return content;
   const items = heads.map(([, id, inner]) => `<li><a href="#${id}">${plain(inner).replace(/\s+/g, ' ').trim()}</a></li>`).join('');
-  const toc = `<details class="hownz-toc" open><summary>On this page</summary><ol>${items}</ol></details>`;
+  const numbered = heads.some(([, , inner]) => /^\s*\d+[.)]/.test(plain(inner)));
+  const toc = `<details class="hownz-toc" open><summary>On this page</summary><ol${numbered ? ' class="hownz-toc-plain"' : ''}>${items}</ol></details>`;
   const i = content.search(/<h2 id=/);
   return content.slice(0, i) + toc + content.slice(i);
 });
