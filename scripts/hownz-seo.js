@@ -153,6 +153,7 @@ function a11yCss() {
   if (cssCache) return cssCache;
   let css = fs.readFileSync(path.join(hexo.theme_dir, 'source/assets/css', THEME_CSS), 'utf8');
   for (const [from, to] of Object.entries(COLOR_FIX)) css = css.replace(new RegExp(from + '(?![0-9a-fA-F])', 'gi'), to);
+  css = css.replace(/font-display:block/g, 'font-display:swap');
   css += '.post-content a,.postShorten-excerpt p a,.postShorten-content p a,#footer a{text-decoration:underline;text-underline-offset:2px}'
     + '.hownz-pagetitle{margin:0 0 20px;font-size:2.4rem}.hownz-intro{margin:0 0 30px;padding-bottom:20px;border-bottom:1px solid #eef2f8}.hownz-intro h1{margin:0 0 8px;font-size:2.6rem}.hownz-intro p{margin:0;color:#4a555c}.hownz-intro a{text-decoration:underline}.hownz-intro p.hownz-intro-tool{margin-top:10px;font-weight:600;color:#24292e}'
     + '.hownz-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 10px}.hownz-share strong{margin-right:4px;color:#4a555c}'
@@ -188,6 +189,9 @@ function a11yCss() {
     + '.cc-card{margin-top:14px;padding:14px 16px;background:#fff;border:1px solid #9fc3e6;border-radius:8px}.cc-card h3{margin:0 0 10px;font-size:2rem}.cc-card h3 span{display:block;font-size:1.4rem;font-weight:600;color:#4a555c;margin-top:2px}'
     + '.cc-card dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:1.45rem;line-height:1.5}.cc-card dt{font-weight:700;font-family:"Open Sans",sans-serif}.cc-card dd{margin:0;overflow-wrap:anywhere}.cc-y{color:#1d6b44;font-weight:700}.cc-n{color:#9b2c2c;font-weight:700}'
     + '@media (max-width:600px){.cc-card dl{grid-template-columns:1fr}.cc-card dd{margin-bottom:6px}}'
+    + '#btn-open-sidebar{cursor:pointer;padding:12px;margin:-12px}#btn-open-sidebar:focus-visible,#header a:focus-visible{outline:2px solid #0a66b7;outline-offset:2px}'
+    + '.postShorten-excerpt_link{display:inline-block;padding:10px 0;margin:-4px 0}#footer .portfolio-links a{display:inline-block;padding:6px 0}'
+    + '#header .header-title-link{display:inline-block;padding:12px 4px;margin:-12px -4px}#header .header-right-icon{padding:7px 11px;margin:-7px -11px}'
     + '@media (max-width:600px){.vc-grid{grid-template-columns:1fr}.vc-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.vc{padding:14px}.vc-gpus{grid-template-columns:repeat(2,minmax(0,1fr))}}';
   const hash = crypto.createHash('sha1').update(css).digest('hex').slice(0, 12);
   cssCache = { css, file: `assets/css/hownz-${hash}.min.css` };

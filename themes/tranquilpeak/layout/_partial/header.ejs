@@ -12,7 +12,8 @@
     <% } %>
 <% } %>
 <header id="header" data-behavior="<%= sidebarBehavior %>">
-    <i id="btn-open-sidebar" class="fa fa-lg fa-bars"></i>
+    <i id="btn-open-sidebar" class="fa fa-lg fa-bars" role="button" tabindex="0" aria-label="Open menu"></i>
+    <script>document.getElementById('btn-open-sidebar').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});</script>
     <div class="header-title">
         <a
             class="header-title-link"

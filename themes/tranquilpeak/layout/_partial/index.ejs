@@ -3,7 +3,7 @@
     <div class="hownz-intro">
         <h1>How.nz - AI Development Blog</h1>
         <p>Practical notes on ML inference, GPU kernels, AI agents and shipping software, by Lee Penkman, builder of <a href="https://app.nz">App.nz</a>, <a href="https://netwrck.com">Netwrck</a> and <a href="https://text-generator.io">Text Generator</a>.</p>
-        <p class="hownz-intro-tool">New: <a href="<%- url_for('tools/llm-vram-calculator/') %>">LLM VRAM calculator</a>, find out which GPU can run your model.</p>
+        <p class="hownz-intro-tool">Free tools: <a href="<%- url_for('tools/llm-vram-calculator/') %>">LLM VRAM calculator</a> and <a href="<%- url_for('tools/cuda-compute-capability/') %>">CUDA compute capability lookup</a>.</p>
     </div>
     <% } else { %>
     <h1 class="hownz-pagetitle"><%= hownz_page_heading() %></h1>
