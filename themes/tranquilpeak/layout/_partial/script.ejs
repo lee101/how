@@ -1,5 +1,5 @@
 <!--SCRIPTS-->
-<%- js('assets/js/script-jm13oncgmuwgjej8uaxypcfz15rmxepdmqhxptqnjsekm2p0bwvhw7zppdfo.min.js') %>
+<script src="<%- url_for('assets/js/script-jm13oncgmuwgjej8uaxypcfz15rmxepdmqhxptqnjsekm2p0bwvhw7zppdfo.min.js') %>" defer></script>
 <!--SCRIPTS END-->
 
 <% if (post.comments) { %>
@@ -14,12 +14,17 @@
               <% } %>
           };
           (function() {
-            var d = document, s = d.createElement('script');
-            var disqus_shortname = '<%= theme.disqus_shortname %>';
-            s.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
+            // Load Disqus only when the comments area nears the viewport (saves ~400KB + 3rd-party cookies).
+            var loaded = false, el = document.getElementById('disqus_thread');
+            function load() {
+              if (loaded) return; loaded = true;
+              var d = document, s = d.createElement('script');
+              s.src = 'https://<%= theme.disqus_shortname %>.disqus.com/embed.js';
+              s.setAttribute('data-timestamp', +new Date());
+              (d.head || d.body).appendChild(s);
+            }
+            if (!el || !('IntersectionObserver' in window)) return load();
+            new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '600px' }).observe(el);
           })();
         </script>
     <% } else if (theme.gitment.enable) { %>

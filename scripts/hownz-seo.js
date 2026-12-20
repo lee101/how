@@ -154,6 +154,8 @@ function a11yCss() {
   let css = fs.readFileSync(path.join(hexo.theme_dir, 'source/assets/css', THEME_CSS), 'utf8');
   for (const [from, to] of Object.entries(COLOR_FIX)) css = css.replace(new RegExp(from + '(?![0-9a-fA-F])', 'gi'), to);
   css = css.replace(/font-display:block/g, 'font-display:swap');
+  css = css.replace(/url\(\.\.\/fonts\/((?:merriweather|open-sans)[a-z-]*)\.ttf\) format\("truetype"\)/g, 'url(../fonts/$1.woff2) format("woff2"),url(../fonts/$1.ttf) format("truetype")');
+  css = css.replace(/@font-face\{(?![^}]*font-display)/g, '@font-face{font-display:swap;');
   css += '.post-content a,.postShorten-excerpt p a,.postShorten-content p a,#footer a{text-decoration:underline;text-underline-offset:2px}'
     + '.hownz-pagetitle{margin:0 0 20px;font-size:2.4rem}.hownz-intro{margin:0 0 30px;padding-bottom:20px;border-bottom:1px solid #eef2f8}.hownz-intro h1{margin:0 0 8px;font-size:2.6rem}.hownz-intro p{margin:0;color:#4a555c}.hownz-intro a{text-decoration:underline}.hownz-intro p.hownz-intro-tool{margin-top:10px;font-weight:600;color:#24292e}'
     + '.hownz-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 10px}.hownz-share strong{margin-right:4px;color:#4a555c}'
