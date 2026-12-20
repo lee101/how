@@ -14,13 +14,14 @@
     ['Qwen2.5 32B', 32.8, 64, 8, 128],
     ['Llama 3.3 70B', 70.6, 80, 8, 128],
     ['Qwen2.5 72B', 72.7, 80, 8, 128],
-    ['Mixtral 8x7B (47B MoE)', 46.7, 32, 8, 128],
+    ['Mixtral 8x7B (47B MoE)', 46.7, 32, 8, 128, 12.9],
     ['Llama 3.1 405B', 405, 126, 8, 128]
   ];
   var GPUS = [
-    ['RTX 3060', 12], ['RTX 4060 Ti 16GB', 16], ['RTX 4080 / 5080', 16], ['RTX 3090 / 4090', 24], ['RTX 5090', 32],
-    ['RTX 6000 Ada / A6000', 48], ['A100 40GB', 40], ['A100 / H100 80GB', 80], ['H200', 141], ['B200', 192],
-    ['Mac 36GB unified', 27], ['Mac 64GB unified', 48], ['Mac 128GB unified', 96], ['Mac 192GB unified', 144]
+    // name, memory GB (usable), memory bandwidth GB/s
+    ['RTX 3060', 12, 360], ['RTX 4060 Ti 16GB', 16, 288], ['RTX 4080', 16, 717], ['RTX 5080', 16, 960], ['RTX 3090', 24, 936], ['RTX 4090', 24, 1008], ['RTX 5090', 32, 1792],
+    ['RTX A6000', 48, 768], ['RTX 6000 Ada', 48, 960], ['A100 40GB', 40, 1555], ['A100 80GB', 80, 2039], ['H100 80GB SXM', 80, 3350], ['H200', 141, 4800], ['B200', 192, 8000],
+    ['Mac 36GB (M3/M4 Max)', 27, 400], ['Mac 64GB (M4 Max)', 48, 546], ['Mac 128GB (M4 Max)', 96, 546], ['Mac 192GB (M2 Ultra)', 144, 800]
   ];
   var CTX = [512, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 1048576];
   var f = document.getElementById('vc');
@@ -63,13 +64,17 @@
     var sub = parts.reduce(function (s, p) { return s + p[1]; }, 0);
     parts.push(['Overhead', 0.8e9 + sub * 0.08]);
     var total = gb(sub + 0.8e9 + sub * 0.08);
-    render(parts, total);
+    // Decode is memory-bandwidth bound: each token streams the active weights plus the KV cache once.
+    var m = MODELS[el('model').value];
+    var active = m && m[5] ? m[5] / m[1] : 1;
+    var perTok = mode === 'infer' ? weights * active + kv / batch : 0;
+    render(parts, total, perTok, batch);
     var qs = new URLSearchParams({ m: el('model').value, p: el('params').value, q: el('quant').value, w: mode, c: el('ctx').value, b: batch, k: el('kv').value, l: el('layers').value, h: el('kvh').value, d: el('hd').value });
     history.replaceState(null, '', '?' + qs.toString());
   }
 
   var COLORS = ['#0a66b7', '#2f9e6e', '#d9822b', '#8a94a0'];
-  function render(parts, total) {
+  function render(parts, total, perTok, batch) {
     document.getElementById('vc-total').textContent = total < 10 ? total.toFixed(1) : Math.round(total);
     var bar = document.getElementById('vc-bar'), leg = document.getElementById('vc-legend');
     var sum = parts.reduce(function (s, p) { return s + p[1]; }, 0) || 1;
@@ -85,8 +90,10 @@
       var d = document.createElement('div');
       var fit = n === 1;
       d.className = 'vc-gpu ' + (fit ? 'ok' : n <= 8 && !/Mac/.test(x[0]) ? 'multi' : 'no');
-      d.innerHTML = '<strong>' + x[0] + '</strong><span>' + x[1] + ' GB' + (/Mac/.test(x[0]) ? ' usable' : '') + '</span><em>' +
-        (fit ? 'Fits (' + Math.round(total / x[1] * 100) + '% used)' : /Mac/.test(x[0]) || n > 8 ? 'Does not fit' : 'Needs ' + n + ' GPUs') + '</em>';
+      var tps = fit && perTok ? x[2] * 1e9 * 0.7 / perTok : 0;
+      d.innerHTML = '<strong>' + x[0] + '</strong><span>' + x[1] + ' GB' + (/Mac/.test(x[0]) ? ' usable' : '') + ' &middot; ' + x[2] + ' GB/s</span><em>' +
+        (fit ? 'Fits (' + Math.round(total / x[1] * 100) + '% used)' : /Mac/.test(x[0]) || n > 8 ? 'Does not fit' : 'Needs ' + n + ' GPUs') + '</em>' +
+        (tps ? '<span class="vc-tps">~' + (tps < 10 ? tps.toFixed(1) : Math.round(tps)) + ' tok/s' + (batch > 1 ? ' per sequence' : '') + '</span>' : '');
       g.appendChild(d);
     });
   }

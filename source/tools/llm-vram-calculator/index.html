@@ -66,7 +66,7 @@ description: Free LLM VRAM calculator. Estimate GPU memory for running or fine-t
   <ul class="vc-legend" id="vc-legend"></ul>
   <h2>Which GPUs fit?</h2>
   <div class="vc-gpus" id="vc-gpus"></div>
-  <p class="vc-note">Estimates assume a single model replica. Real usage varies by runtime (vLLM pre-allocates most free memory for KV cache, llama.cpp allocates the full context up front) so leave 10 to 15% headroom. Apple Silicon numbers assume about 75% of unified memory is available to the GPU.</p>
+  <p class="vc-note">Estimates assume a single model replica. Real usage varies by runtime (vLLM pre-allocates most free memory for KV cache, llama.cpp allocates the full context up front) so leave 10 to 15% headroom. Apple Silicon numbers assume about 75% of unified memory is available to the GPU. Speeds are single-stream decode estimates from memory bandwidth; real numbers depend on the runtime and kernels.</p>
 </section>
 
 <h2 id="How-the-estimate-works">How the estimate works</h2>
@@ -74,6 +74,7 @@ description: Free LLM VRAM calculator. Estimate GPU memory for running or fine-t
   <li><strong>Weights</strong> = parameters x bytes per parameter. An 8B model at BF16 is about 16 GB, at 4-bit about 4.8 GB.</li>
   <li><strong>KV cache</strong> = 2 x layers x KV heads x head dim x context x batch x bytes. Models with grouped query attention (few KV heads) need far less, which is why Llama 3 handles long context better than older models.</li>
   <li><strong>Overhead</strong> covers the CUDA context, activations and allocator fragmentation: about 0.8 GB plus 8% for inference.</li>
+  <li><strong>Speed</strong>: generating each token reads every active weight and the KV cache from memory once, so single-stream decode speed is roughly 70% of memory bandwidth divided by the bytes read per token. A 4-bit 8B model on an RTX 4090 (1 TB/s) lands around 120 tokens per second. Prompt processing is compute bound and much faster.</li>
   <li><strong>LoRA</strong> adds adapter weights, their gradients and optimizer state (about 1 to 2% of the model) plus activations. <strong>Full fine-tuning</strong> with AdamW in mixed precision needs about 16 bytes per parameter before activations.</li>
 </ul>
 
@@ -82,6 +83,8 @@ description: Free LLM VRAM calculator. Estimate GPU memory for running or fine-t
 <p>About 140 GB at BF16, 70 GB at FP8 and roughly 42 GB at 4-bit, before KV cache. A 4-bit 70B fits on two 24 GB cards or one 48 GB card with a modest context, and on a single 80 GB H100 with room for long context.</p>
 <h3>Can an RTX 5090 run Llama 3.1 70B?</h3>
 <p>Not fully on the GPU. Its 32 GB holds an 8B to 32B model comfortably, or a 70B model only at around 3-bit with a short context. See the <a href="/2026/03/24/rtx-5090-for-machine-learning/">RTX 5090 for machine learning</a> write-up for benchmarks.</p>
+<h3>How many tokens per second will I get?</h3>
+<p>For one user, decode speed is limited by memory bandwidth, not FLOPs. Divide about 70% of the GPU's bandwidth by the model's size in memory: Llama 3.1 8B at 4-bit (about 5 GB) on an RTX 5090 (1.8 TB/s) gives roughly 210 tokens per second, while a 70B 4-bit model on an H100 gives around 50. Batching many users raises total throughput far above the single-stream number.</p>
 <h3>Why does context length use so much memory?</h3>
 <p>Every token keeps a key and value vector per layer in the KV cache. At 128K tokens an 8B Llama needs about 16 GB of KV cache at FP16 on top of its weights. FP8 KV cache halves that with little quality loss.</p>
 <h3>My GPU has enough memory but PyTorch still fails, why?</h3>
