@@ -127,6 +127,18 @@ describe("generated site", () => {
     const cc = fs.readFileSync(path.join(ROOT, "tools/cuda-compute-capability/index.html"), "utf8");
     expect(cc).toContain('src="/tools/cuda-compute-capability/cc.js"');
     expect((cc.match(/<tr data-cc=/g) ?? []).length).toBeGreaterThan(40);
+    const V = require("../lib/vram/core.js");
+    const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+    for (const m of V.MODELS) {
+      const f = path.join(ROOT, "tools/llm-vram-calculator", m[7], "index.html");
+      const doc = new JSDOM(fs.readFileSync(f, "utf8")).window.document;
+      expect([m[7], doc.title.startsWith(m[0] + " VRAM Requirements")]).toEqual([m[7], true]);
+      expect([m[7], doc.querySelectorAll(".cc-table tbody tr").length]).toEqual([m[7], V.QUANTS.length + V.GPUS.length]);
+      expect(sitemap).toContain(`${SITE_URL}/tools/llm-vram-calculator/${m[7]}/`);
+      const ld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent)["@type"]);
+      expect([m[7], ld.includes("FAQPage")]).toEqual([m[7], true]);
+    }
+    expect(fs.readFileSync(path.join(ROOT, "tools/llm-vram-calculator/vram.js"), "utf8")).toContain("VRAM.estimate(");
   });
 
   test("every post og:image points at a generated file", () => {

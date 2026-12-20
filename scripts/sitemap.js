@@ -12,6 +12,8 @@ hexo.extend.generator.register('sitemap', function (locals) {
   };
 
   add('');
+  // Generated per-model VRAM pages (scripts/hownz-vram.js) are not in locals.pages.
+  require('../lib/vram/core.js').MODELS.forEach((m) => add(`tools/llm-vram-calculator/${m[7]}/`));
   locals.posts.forEach((post) => add(post.path, post.updated));
   locals.pages.forEach((page) => {
     if (page.path.startsWith('404')) return;
